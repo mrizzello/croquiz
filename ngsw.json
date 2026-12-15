@@ -1,7 +1,7 @@
 {
   "configVersion": 1,
-  "timestamp": 1797342952431,
-  "index": "/pictionary/index.html",
+  "timestamp": 1797343290764,
+  "index": "/croquiz/index.html",
   "assetGroups": [
     {
       "name": "app",
@@ -11,13 +11,13 @@
         "ignoreVary": true
       },
       "urls": [
-        "/pictionary/chunk-7OOQG3KG.js",
-        "/pictionary/chunk-KODMTDE4.js",
-        "/pictionary/favicon.ico",
-        "/pictionary/index.html",
-        "/pictionary/main-YJEE7HA2.js",
-        "/pictionary/manifest.webmanifest",
-        "/pictionary/styles-UNUSAJUS.css"
+        "/croquiz/chunk-7OOQG3KG.js",
+        "/croquiz/chunk-KODMTDE4.js",
+        "/croquiz/favicon.ico",
+        "/croquiz/index.html",
+        "/croquiz/main-JAPM6PQO.js",
+        "/croquiz/manifest.webmanifest",
+        "/croquiz/styles-UNUSAJUS.css"
       ],
       "patterns": []
     },
@@ -29,45 +29,45 @@
         "ignoreVary": true
       },
       "urls": [
-        "/pictionary/assets/words.txt",
-        "/pictionary/favicon.svg",
-        "/pictionary/icons/apple-touch-icon.png",
-        "/pictionary/icons/icon-128x128.png",
-        "/pictionary/icons/icon-144x144.png",
-        "/pictionary/icons/icon-152x152.png",
-        "/pictionary/icons/icon-192x192.png",
-        "/pictionary/icons/icon-384x384.png",
-        "/pictionary/icons/icon-512x512.png",
-        "/pictionary/icons/icon-72x72.png",
-        "/pictionary/icons/icon-96x96.png",
-        "/pictionary/icons/maskable-icon-192x192.png",
-        "/pictionary/icons/maskable-icon-512x512.png"
+        "/croquiz/assets/words.txt",
+        "/croquiz/favicon.svg",
+        "/croquiz/icons/apple-touch-icon.png",
+        "/croquiz/icons/icon-128x128.png",
+        "/croquiz/icons/icon-144x144.png",
+        "/croquiz/icons/icon-152x152.png",
+        "/croquiz/icons/icon-192x192.png",
+        "/croquiz/icons/icon-384x384.png",
+        "/croquiz/icons/icon-512x512.png",
+        "/croquiz/icons/icon-72x72.png",
+        "/croquiz/icons/icon-96x96.png",
+        "/croquiz/icons/maskable-icon-192x192.png",
+        "/croquiz/icons/maskable-icon-512x512.png"
       ],
       "patterns": []
     }
   ],
   "dataGroups": [],
   "hashTable": {
-    "/pictionary/assets/words.txt": "f3161876332723ea9c8d4a69e7a23859b87fa409",
-    "/pictionary/chunk-7OOQG3KG.js": "38d0f6c136370e976c38bd9d9dc41faa02b72df2",
-    "/pictionary/chunk-KODMTDE4.js": "b0adf73280a618b258c553dc50fc9608bbdda050",
-    "/pictionary/favicon.ico": "d676f23bac8b1a5595eb041143481622c1021fe2",
-    "/pictionary/favicon.svg": "4b53a2efa0732d9fd7809392fcd49a9c786f20f3",
-    "/pictionary/icons/apple-touch-icon.png": "59dc15db484efc661053f5cd27985ecededb8ca4",
-    "/pictionary/icons/icon-128x128.png": "b5b73a5a9059fe129a079b128ecfc35decd68cab",
-    "/pictionary/icons/icon-144x144.png": "7369e6db3fe3f3a53f6640488462414879d9d75f",
-    "/pictionary/icons/icon-152x152.png": "8fe637c6b2d8945afcd5569cb1ad9c7bf31e930f",
-    "/pictionary/icons/icon-192x192.png": "fef10d1f7e46170271cebff6d3fddc4fb489d7d2",
-    "/pictionary/icons/icon-384x384.png": "a4051956d35f470e4ee50ed2d9e3cba84704d933",
-    "/pictionary/icons/icon-512x512.png": "6b1108e807a37b33c8e44b6aa2de7db8f86ffad3",
-    "/pictionary/icons/icon-72x72.png": "7339f161078c3fdd91ef5e97c0a4ce511f58010d",
-    "/pictionary/icons/icon-96x96.png": "ab1c56f9dcc0709d961943db6fc8c17149a0441e",
-    "/pictionary/icons/maskable-icon-192x192.png": "af8ab701e2b5af08be2f90f025ac946c69b188fd",
-    "/pictionary/icons/maskable-icon-512x512.png": "4d665db1f87a13b80d08e249d6ffa77b50905031",
-    "/pictionary/index.html": "78c184cdeb4b4fa491f7e5df84f1c9c8a312025b",
-    "/pictionary/main-YJEE7HA2.js": "a2ce7a02c5a8624ece60ddc2b2a1c7c12da15eca",
-    "/pictionary/manifest.webmanifest": "7aa6e06c3edb50b05bfaa5d6e7d4f8cd89915521",
-    "/pictionary/styles-UNUSAJUS.css": "496860e86be397c38e8cdf8895a6729147b789f2"
+    "/croquiz/assets/words.txt": "f3161876332723ea9c8d4a69e7a23859b87fa409",
+    "/croquiz/chunk-7OOQG3KG.js": "38d0f6c136370e976c38bd9d9dc41faa02b72df2",
+    "/croquiz/chunk-KODMTDE4.js": "b0adf73280a618b258c553dc50fc9608bbdda050",
+    "/croquiz/favicon.ico": "d676f23bac8b1a5595eb041143481622c1021fe2",
+    "/croquiz/favicon.svg": "4b53a2efa0732d9fd7809392fcd49a9c786f20f3",
+    "/croquiz/icons/apple-touch-icon.png": "59dc15db484efc661053f5cd27985ecededb8ca4",
+    "/croquiz/icons/icon-128x128.png": "b5b73a5a9059fe129a079b128ecfc35decd68cab",
+    "/croquiz/icons/icon-144x144.png": "7369e6db3fe3f3a53f6640488462414879d9d75f",
+    "/croquiz/icons/icon-152x152.png": "8fe637c6b2d8945afcd5569cb1ad9c7bf31e930f",
+    "/croquiz/icons/icon-192x192.png": "fef10d1f7e46170271cebff6d3fddc4fb489d7d2",
+    "/croquiz/icons/icon-384x384.png": "a4051956d35f470e4ee50ed2d9e3cba84704d933",
+    "/croquiz/icons/icon-512x512.png": "6b1108e807a37b33c8e44b6aa2de7db8f86ffad3",
+    "/croquiz/icons/icon-72x72.png": "7339f161078c3fdd91ef5e97c0a4ce511f58010d",
+    "/croquiz/icons/icon-96x96.png": "ab1c56f9dcc0709d961943db6fc8c17149a0441e",
+    "/croquiz/icons/maskable-icon-192x192.png": "af8ab701e2b5af08be2f90f025ac946c69b188fd",
+    "/croquiz/icons/maskable-icon-512x512.png": "4d665db1f87a13b80d08e249d6ffa77b50905031",
+    "/croquiz/index.html": "166fbc29effebf4802b781e1ec2c32175dc00dae",
+    "/croquiz/main-JAPM6PQO.js": "341c9b90c255b897e5033e056a19bfa5f47ef33d",
+    "/croquiz/manifest.webmanifest": "692f345a425cbda464d6bc21732ea7e3853c47bf",
+    "/croquiz/styles-UNUSAJUS.css": "496860e86be397c38e8cdf8895a6729147b789f2"
   },
   "navigationUrls": [
     {
