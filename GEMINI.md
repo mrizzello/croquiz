@@ -23,18 +23,16 @@ This is a Pictionary-like web application built with Angular. The application al
 
 ### Application Structure and Flow
 
-- **Routes**:
-    - `/` (Home): Displays team names, allows editing team names, and provides a button to start the game.
-    - `/game` (Game): The main game interface where words are displayed.
+- **Routes** (hash routing via `withHashLocation()`, so deep links work under the GitHub Pages base-href):
+    - `/` (Game): level selection screen, then the game.
+    - `/#/score` (Score): standalone scoreboard + 60 s timer, meant to be opened in another tab/device (no sync with the game).
 - **Components**:
     - `App`: Root component.
-    - `Home`: Manages team name display and editing via `EditTeamName` dialog.
-    - `Game`: Displays the current word, provides navigation (previous/next word), and show/hide word functionality. The navigation buttons are laid out in a 3-column centered fashion, and the home button is positioned at the bottom of the display.
-    - `EditTeamName`: A dialog component for editing team names.
+    - `Game`: Selection screen (check one or more levels: Facile / Moyen / Difficile) then a finite shuffled game: counter `N / total` with progress bar, "Pas de chiffres, ni de lettres" banner, prev/next, end screen (Remélanger / Niveaux), keyboard shortcuts (←, →, Escape), `fadeIn` / `wordSwap` animations, button opening the score page in a new tab.
+    - `Score`: two editable team names, +1/-1 scores, Start/Stop/Reset timer/Reset all, timer bar turning red in the last 10 s, background blinks at 0. Nothing is persisted.
 - **Services**:
-    - `TeamService`: Manages `team1` and `team2` names, and `score1` and `score2` using Angular Signals. Provides methods to increment, decrement, and reset scores.
-    - `WordService`: Fetches words from `assets/words.txt`, shuffles them, and provides reactive access to the current word and navigation through the word list using Angular Signals.
-- **MaterialModule**: A custom module (`src/app/material.module.ts`) that imports and exports all necessary Angular Material components used across the application, including `MatButtonModule`, `MatDialogModule`, `MatFormFieldModule`, `MatIconModule`, and `MatInputModule`.
+    - `WordService`: Fetches and parses `assets/words.txt` (`word;level` with level 1/2/3) into an `entries` signal. Also exports `shuffle` and `parseWords`.
+- **MaterialModule**: A custom module (`src/app/material.module.ts`) that imports and exports the Angular Material modules used: `MatButtonModule`, `MatDividerModule`, `MatIconModule`, `MatListModule`, `MatProgressBarModule`.
 - **Material Icons**: The Material Icons font is loaded via `index.html` to ensure icons display correctly.
 
 ### Deployment

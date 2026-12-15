@@ -1,0 +1,188 @@
+// Couleurs du thème Material indigo-pink
+$primary: #3f51b5;
+$accent: #e91e63;
+$warn: #f44336;
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+.score-container {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+
+  form {
+    width: 100%;
+  }
+
+  // Fin du temps : le fond clignote en rouge, 2 fois
+  &.time-up {
+    animation: time-up-blink 600ms ease-in-out 2;
+  }
+}
+
+@keyframes time-up-blink {
+  50% {
+    background-color: rgba($warn, 0.35);
+  }
+}
+
+// Petits boutons (tokens Material du bouton tonal)
+.buttons button {
+  --mat-button-tonal-container-height: 28px;
+  --mat-button-tonal-horizontal-padding: 10px;
+  --mat-button-tonal-label-text-size: 0.8rem;
+  --mat-button-tonal-touch-target-size: 28px;
+  min-width: 0;
+}
+
+// Boutons colorés : libellé blanc
+.buttons button:not([disabled]) {
+  color: #fff;
+}
+
+.teams-score {
+  display: grid;
+  grid-template-columns: minmax(180px, 16vw) minmax(0, 1fr) minmax(180px, 16vw);
+  grid-template-areas: 'team1 timer team2';
+  gap: 20px;
+  align-items: start;
+}
+
+.team-spacer {
+  grid-area: timer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+
+  .timer-display {
+    font-size: 2.5em;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .btn-start:not([disabled]) {
+    background-color: #43a047;
+  }
+
+  .btn-stop:not([disabled]) {
+    background-color: $warn;
+  }
+
+  .btn-grey {
+    background-color: #757575;
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+}
+
+.team {
+  --team-color: #{$accent};
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 16px 12px 20px;
+  border-top: 6px solid var(--team-color);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--team-color) 8%, transparent);
+
+  &.team-1 {
+    grid-area: team1;
+    --team-color: #{$accent};
+  }
+
+  &.team-2 {
+    grid-area: team2;
+    --team-color: #{$primary};
+  }
+
+  .team-name {
+    width: 100%;
+    box-sizing: border-box;
+    border: none;
+    border-bottom: 2px dashed transparent;
+    background: transparent;
+    outline: none;
+    padding: 4px 0;
+    text-align: center;
+    font-family: inherit;
+    font-weight: bold;
+    font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+    color: var(--team-color);
+    text-overflow: ellipsis;
+
+    &::placeholder {
+      color: var(--team-color);
+      opacity: 0.45;
+    }
+
+    &:hover,
+    &:focus {
+      border-bottom-color: color-mix(in srgb, var(--team-color) 50%, transparent);
+    }
+  }
+
+  .score {
+    font-size: clamp(4rem, 8vw, 8rem);
+    line-height: 1;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+    color: var(--team-color);
+    animation: bump 250ms ease-out;
+  }
+
+  .buttons {
+    display: flex;
+    gap: 10px;
+
+    .plus {
+      background-color: var(--team-color);
+    }
+
+    // Toujours le même gris, même désactivé à 0
+    .minus,
+    .minus[disabled] {
+      background-color: #757575;
+      color: #fff;
+      opacity: 1;
+    }
+  }
+}
+
+@keyframes bump {
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+mat-progress-bar {
+  width: 100%;
+}
+
+@media (max-width: 767px) {
+  .score-container {
+    padding: 12px;
+  }
+
+  .teams-score {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'team1 team2'
+      'timer timer';
+    gap: 12px;
+  }
+}

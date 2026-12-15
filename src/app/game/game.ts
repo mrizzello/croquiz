@@ -1,41 +1,130 @@
-import { Component, computed, inject, signal } from '@angular/core';
-import { Level, WordService } from '../word';
+import { Component, HostListener, computed, inject, signal } from '@angular/core';
+import { animate, style, transition, trigger } from '@angular/animations';
 import { MaterialModule } from '../material.module';
+import { Level, WordService, shuffle } from '../word';
+
+const LEVELS: { value: Level; label: string }[] = [
+  { value: 'easy', label: 'Facile' },
+  { value: 'middle', label: 'Moyen' },
+  { value: 'difficult', label: 'Difficile' },
+];
 
 @Component({
   selector: 'app-game',
   imports: [MaterialModule],
   templateUrl: './game.html',
   styleUrl: './game.scss',
+  animations: [
+    trigger('fadeIn', [
+      transition(':enter', [
+        style({ opacity: 0 }),
+        animate('300ms ease-in', style({ opacity: 1 })),
+      ]),
+    ]),
+    trigger('wordSwap', [
+      transition('* => *', [
+        style({ opacity: 0, transform: 'translateY(24px)' }),
+        animate('200ms ease-out', style({ opacity: 1, transform: 'none' })),
+      ]),
+    ]),
+  ],
 })
 export class Game {
-  protected wordService = inject(WordService);
-  protected showWord = signal(false);
+  private wordService = inject(WordService);
 
-  protected readonly levels: { value: Level; label: string }[] = [
-    { value: 'easy', label: '🟢' },
-    { value: 'middle', label: '🟡' },
-    { value: 'difficult', label: '🔴' },
-    { value: 'mixte', label: '🎲' },
-  ];
+  // Niveaux ayant au moins un mot, avec leur nombre de mots.
+  protected readonly levels = computed(() => {
+    const entries = this.wordService.entries();
+    return LEVELS.map((l) => ({
+      ...l,
+      count: entries.filter((e) => e.level === l.value).length,
+    })).filter((l) => l.count > 0);
+  });
 
-  word = computed(() =>
-    this.showWord() ? this.wordService.word() : `n° ${this.wordService.count() + 1}`,
+  readonly selected = signal<ReadonlySet<Level>>(new Set());
+  readonly hasSelection = computed(() => this.selected().size > 0);
+
+  readonly words = signal<string[]>([]);
+  readonly play = signal(false);
+  readonly finished = signal(false);
+  readonly cursor = signal(0);
+
+  protected readonly progress = computed(() =>
+    this.words().length ? ((this.cursor() + 1) / this.words().length) * 100 : 0,
   );
 
-  next() {
-    this.wordService.next();
+  toggleSelect(level: Level): void {
+    this.selected.update((s) => {
+      const next = new Set(s);
+      if (next.has(level)) {
+        next.delete(level);
+      } else {
+        next.add(level);
+      }
+      return next;
+    });
   }
 
-  previous() {
-    this.wordService.previous();
+  start(): void {
+    if (!this.hasSelection()) {
+      return;
+    }
+    const selected = this.selected();
+    const tmp = this.wordService
+      .entries()
+      .filter((e) => selected.has(e.level))
+      .map((e) => e.text);
+    this.words.set(shuffle(tmp));
+    this.cursor.set(0);
+    this.finished.set(false);
+    this.play.set(true);
   }
 
-  setLevel(level: Level) {
-    this.wordService.setLevel(level);
+  prev(): void {
+    if (this.finished()) {
+      this.finished.set(false);
+    } else if (this.cursor() > 0) {
+      this.cursor.update((c) => c - 1);
+    }
   }
 
-  toggleShowWord() {
-    this.showWord.update(v => !v);
+  next(): void {
+    if (this.cursor() < this.words().length - 1) {
+      this.cursor.update((c) => c + 1);
+    } else {
+      this.finished.set(true);
+    }
+  }
+
+  home(): void {
+    if (this.cursor() > 0 && !this.finished() && !confirm('Quitter la partie en cours ?')) {
+      return;
+    }
+    this.play.set(false);
+  }
+
+  @HostListener('document:keydown', ['$event'])
+  onKeydown(event: KeyboardEvent): void {
+    if (!this.play()) {
+      return;
+    }
+    switch (event.key) {
+      case 'ArrowLeft':
+        this.prev();
+        break;
+      case 'ArrowRight':
+        if (!this.finished()) {
+          this.next();
+        }
+        break;
+      case 'Escape':
+        this.home();
+        break;
+    }
+  }
+
+  openScoreWindow(): void {
+    // Routage par hash : fonctionne sous le base-href de GitHub Pages sans passer par 404.html.
+    window.open(location.pathname + '#/score', '_blank');
   }
 }

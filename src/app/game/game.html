@@ -1,37 +1,83 @@
-<div class="game-container">
-    <h1>{{ word() }}</h1>
-
-  <div class="navigation-buttons">
-    <div>
-      <a mat-mini-fab aria-label="previous" (click)="previous()" color="tonal" [disabled]="showWord()">
-        <mat-icon>keyboard_arrow_left</mat-icon>
-      </a>
-    </div>
-    <div>
-      <button matFab color="accent" aria-label="visibility" (click)="toggleShowWord()">
-        <mat-icon>{{ showWord() ? 'visibility_off' : 'visibility' }}</mat-icon>
+@if (!play()) {
+  <div class="selection" [@fadeIn]>
+    <h1 class="title">Pictionary</h1>
+    <h4>Choisir les niveaux :</h4>
+    <mat-divider></mat-divider>
+    <mat-selection-list>
+      @for (level of levels(); track level.value) {
+        <mat-list-option
+          [selected]="selected().has(level.value)"
+          (selectedChange)="toggleSelect(level.value)"
+        >
+          {{ level.label }} ({{ level.count }} mots)
+        </mat-list-option>
+      }
+    </mat-selection-list>
+    <mat-divider></mat-divider>
+    <div class="button-row">
+      <button mat-raised-button color="primary" (click)="start()" [disabled]="!hasSelection()">
+        Commencer
+      </button>
+      <button mat-stroked-button color="primary" (click)="openScoreWindow()" aria-label="Ouvrir le tableau de score">
+        <mat-icon>scoreboard</mat-icon> Scores
       </button>
     </div>
-    <div>
-      <a mat-mini-fab aria-label="next" (click)="next()" color="tonal" [disabled]="showWord()">
-        <mat-icon>keyboard_arrow_right</mat-icon>
-      </a>
+  </div>
+}
+@if (play()) {
+  <div class="game" [@fadeIn]>
+    <div class="game-bar">
+      <button mat-icon-button (click)="home()" aria-label="Retour aux niveaux">
+        <mat-icon>home</mat-icon>
+      </button>
+      <div class="progress">
+        <div class="counter">{{ cursor() + 1 }} / {{ words().length }}</div>
+        <div class="track">
+          <div class="fill" [style.width.%]="progress()"></div>
+        </div>
+      </div>
+      <!-- Équilibre le bouton home pour garder la progression centrée -->
+      <div class="bar-spacer"></div>
+    </div>
+
+    <div class="warning-row">
+      <div class="warning">
+        <mat-icon>block</mat-icon>
+        Pas de chiffres, ni de lettres
+      </div>
+    </div>
+
+    <div class="word-stage">
+      @if (!finished()) {
+        <div class="word" [@wordSwap]="cursor()">{{ words()[cursor()] }}</div>
+      } @else {
+        <div class="end" [@fadeIn]>
+          <div class="end-title">Tous les mots ont été joués</div>
+          <div class="end-actions">
+            <button mat-raised-button color="primary" (click)="start()">
+              <mat-icon>shuffle</mat-icon> Remélanger
+            </button>
+            <button mat-stroked-button color="primary" (click)="play.set(false)">
+              <mat-icon>list</mat-icon> Niveaux
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="game-nav">
+      <button
+        mat-fab
+        color="primary"
+        (click)="prev()"
+        [disabled]="cursor() === 0 && !finished()"
+        aria-label="Mot précédent"
+      >
+        <mat-icon>chevron_left</mat-icon>
+      </button>
+      <button mat-fab color="primary" (click)="next()" [disabled]="finished()" aria-label="Mot suivant">
+        <mat-icon>chevron_right</mat-icon>
+      </button>
     </div>
   </div>
-<mat-button-toggle-group
-    class="level-toggle"
-    aria-label="Niveau de difficulté"
-    [value]="wordService.level()"
-    [disabled]="showWord()"
-    (change)="setLevel($event.value)"
-  >
-    @for (level of levels; track level.value) {
-      <mat-button-toggle [value]="level.value">{{ level.label }}</mat-button-toggle>
-    }
-  </mat-button-toggle-group>
-</div>
-<div class="navigation-buttons home-button">
-  <!--a mat-mini-fab routerLink="/" color="primary" aria-label="Home">
-    <mat-icon>home</mat-icon>
-  </a-->
-</div>
+}
