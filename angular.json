@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "pictionary": {
+    "croquiz": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -64,10 +64,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "pictionary:build:production"
+              "buildTarget": "croquiz:build:production"
             },
             "development": {
-              "buildTarget": "pictionary:build:development"
+              "buildTarget": "croquiz:build:development"
             }
           },
           "defaultConfiguration": "development"

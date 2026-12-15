@@ -1,7 +1,7 @@
 {
-  "name": "Pictionary",
-  "short_name": "Pictionary",
-  "description": "Application de jeu Pictionary",
+  "name": "CroQuiz",
+  "short_name": "CroQuiz",
+  "description": "Jeu de dessin et de devinettes",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

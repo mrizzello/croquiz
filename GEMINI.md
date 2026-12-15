@@ -4,7 +4,7 @@ This file provides context for the Gemini CLI agent to understand the project be
 
 ### Project Overview
 
-This is a Pictionary-like web application built with Angular. The application allows users to play a Pictionary game with two teams, managing team names, scores, and displaying words to be drawn.
+This is CroQuiz, a drawing-and-guessing web application built with Angular. Two teams play: one player draws the displayed word, the team guesses; scores and a timer are kept on a separate score page.
 
 ### Key Technologies
 
@@ -39,5 +39,5 @@ This is a Pictionary-like web application built with Angular. The application al
 
 - The application is deployed to GitHub Pages using a GitHub Actions workflow (`.github/workflows/deploy.yml`).
 - The deployment leverages `peaceiris/actions-gh-pages @v4`.
-- During the build process, the `base-href` is dynamically set to `/pictionary/` to ensure correct asset loading and routing for the application when hosted on GitHub Pages as a project page.
+- During the build process, the `base-href` is dynamically set to `/croquiz/` to ensure correct asset loading and routing for the application when hosted on GitHub Pages as a project page.
 - A `public/404.html` file is included in the build output. This file contains a JavaScript redirect to `index.html`, which is a common workaround to handle 404 errors and enable proper routing for single-page applications on GitHub Pages.

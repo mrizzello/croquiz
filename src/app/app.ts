@@ -9,5 +9,5 @@ import { MaterialModule } from './material.module';
   styleUrl: './app.scss'
 })
 export class App {
-  protected readonly title = signal('pictionary');
+  protected readonly title = signal('croquiz');
 }
