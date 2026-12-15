@@ -1,6 +1,8 @@
 import { Component, HostListener, computed, inject, signal } from '@angular/core';
 import { animate, style, transition, trigger } from '@angular/animations';
+import { Router } from '@angular/router';
 import { MaterialModule } from '../material.module';
+import { MemoryService } from '../memory';
 import { Level, WordService, shuffle } from '../word';
 
 const LEVELS: { value: Level; label: string }[] = [
@@ -31,6 +33,11 @@ const LEVELS: { value: Level; label: string }[] = [
 })
 export class Game {
   private wordService = inject(WordService);
+  private router = inject(Router);
+  protected readonly memoryService = inject(MemoryService);
+
+  // Valeur de l'option « Sans thème » (une valeur null n'est pas fiable dans mat-list-option).
+  protected readonly NO_THEME = '';
 
   // Niveaux ayant au moins un mot, avec leur nombre de mots.
   protected readonly levels = computed(() => {
@@ -126,5 +133,18 @@ export class Game {
   openScoreWindow(): void {
     // Routage par hash : fonctionne sous le base-href de GitHub Pages sans passer par 404.html.
     window.open(location.pathname + '#/score', '_blank');
+  }
+
+  selectTheme(theme: string): void {
+    this.memoryService.selectedTheme.set(theme === this.NO_THEME ? null : theme);
+  }
+
+  openMemoryWords(): void {
+    const theme = this.memoryService.selectedTheme();
+    this.router.navigate(['/memory'], { queryParams: theme ? { theme } : {} });
+  }
+
+  openMemoryGrid(): void {
+    window.open(location.pathname + '#/memory-grid', '_blank');
   }
 }

@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
+import { Router, provideRouter } from '@angular/router';
 
 import { Game } from './game';
 
@@ -12,14 +13,21 @@ describe('Game', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Game],
-      providers: [provideHttpClient(), provideHttpClientTesting(), provideNoopAnimations()],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideNoopAnimations(),
+        provideRouter([]),
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Game);
     component = fixture.componentInstance;
-    TestBed.inject(HttpTestingController)
-      .expectOne('assets/words.txt')
-      .flush('Chaise;1\nMontre;1\nBoussole;2\nDragon;3');
+    const http = TestBed.inject(HttpTestingController);
+    http.expectOne('assets/words.txt').flush('Chaise;1\nMontre;1\nBoussole;2\nDragon;3');
+    http
+      .expectOne('assets/memory.txt')
+      .flush(Array.from({ length: 12 }, (_, i) => `Mot${i};Animaux`).join('\n'));
     await fixture.whenStable();
   });
 
@@ -84,5 +92,27 @@ describe('Game', () => {
     expect(component.cursor()).toBe(0);
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     expect(component.play()).toBe(false);
+  });
+
+  it('lists the Memory Drawing themes and opens the words screen with the chosen theme', async () => {
+    const router = TestBed.inject(Router);
+    const navigate = vi.spyOn(router, 'navigate').mockResolvedValue(true);
+
+    const labels = [
+      ...(fixture.nativeElement as HTMLElement).querySelectorAll('mat-list-option'),
+    ].map((o) => o.textContent?.trim());
+    expect(labels).toContain('Sans thème (mélange)');
+    expect(labels).toContain('Animaux');
+
+    component.openMemoryWords();
+    expect(navigate).toHaveBeenLastCalledWith(['/memory'], { queryParams: {} });
+
+    component.selectTheme('Animaux');
+    component.openMemoryWords();
+    expect(navigate).toHaveBeenLastCalledWith(['/memory'], { queryParams: { theme: 'Animaux' } });
+
+    component.selectTheme('');
+    component.openMemoryWords();
+    expect(navigate).toHaveBeenLastCalledWith(['/memory'], { queryParams: {} });
   });
 });

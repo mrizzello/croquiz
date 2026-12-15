@@ -1,0 +1,79 @@
+<div class="memory">
+  <div class="bar">
+    <a mat-icon-button routerLink="/" aria-label="Retour à l'accueil">
+      <mat-icon>home</mat-icon>
+    </a>
+    <div class="heading">
+      <div class="theme">{{ theme() ?? 'Sans thème' }}</div>
+      <div class="counter">{{ currentIndex() + 1 }} / {{ words().length }}</div>
+    </div>
+    <div class="bar-spacer"></div>
+  </div>
+
+  <mat-button-toggle-group
+    class="interval"
+    aria-label="Intervalle entre deux mots"
+    [value]="intervalSec()"
+    [disabled]="running()"
+    (change)="setIntervalSec($event.value)"
+  >
+    @for (sec of intervals; track sec) {
+      <mat-button-toggle [value]="sec">{{ sec }} s</mat-button-toggle>
+    }
+  </mat-button-toggle-group>
+
+  <div class="timeline">
+    <div class="track">
+      <div class="fill" [style.width.%]="nextProgress()"></div>
+    </div>
+    <div class="hint">
+      @if (finished()) {
+        Fin, place au rappel
+      } @else if (!started()) {
+        Prêt : {{ count }} mots, un toutes les {{ intervalSec() }} s
+      } @else if (currentIndex() === words().length - 1) {
+        Fin dans {{ secondsToNext() }} s
+      } @else {
+        Mot suivant dans {{ secondsToNext() }} s
+      }
+    </div>
+  </div>
+
+  @if (words().length) {
+    <ol class="words">
+      @for (word of words(); track $index) {
+        <li [class.lit]="isLit($index)" [class.current]="isCurrent($index)">
+          <span class="num">{{ $index + 1 }}</span>
+          <span class="text">{{ word }}</span>
+        </li>
+      }
+    </ol>
+  } @else if (loaded()) {
+    <p class="empty">Thème inconnu : retournez à l'accueil pour en choisir un.</p>
+  } @else {
+    <p class="empty">Chargement…</p>
+  }
+
+  <div class="controls">
+    @if (!started()) {
+      <button mat-raised-button color="primary" (click)="start()" [disabled]="!words().length">
+        <mat-icon>play_arrow</mat-icon> Démarrer
+      </button>
+    } @else {
+      @if (!finished()) {
+        @if (running()) {
+          <button mat-raised-button color="primary" (click)="pause()">
+            <mat-icon>pause</mat-icon> Pause
+          </button>
+        } @else {
+          <button mat-raised-button color="primary" (click)="start()">
+            <mat-icon>play_arrow</mat-icon> Reprise
+          </button>
+        }
+      }
+      <button mat-stroked-button color="primary" (click)="restart()">
+        <mat-icon>replay</mat-icon> Recommencer
+      </button>
+    }
+  </div>
+</div>

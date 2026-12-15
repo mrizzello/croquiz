@@ -1,0 +1,131 @@
+Chat;Animaux
+Chien;Animaux
+Girafe;Animaux
+Éléphant;Animaux
+Serpent;Animaux
+Papillon;Animaux
+Escargot;Animaux
+Poisson;Animaux
+Hibou;Animaux
+Tortue;Animaux
+Lapin;Animaux
+Araignée;Animaux
+Chaise;Maison
+Lampe;Maison
+Lit;Maison
+Table;Maison
+Fenêtre;Maison
+Porte;Maison
+Clé;Maison
+Miroir;Maison
+Horloge;Maison
+Télévision;Maison
+Canapé;Maison
+Escalier;Maison
+Pomme;Nourriture
+Banane;Nourriture
+Fromage;Nourriture
+Pizza;Nourriture
+Gâteau;Nourriture
+Œuf;Nourriture
+Carotte;Nourriture
+Glace;Nourriture
+Pain;Nourriture
+Cerise;Nourriture
+Champignon;Nourriture
+Croissant;Nourriture
+Vélo;Transports
+Voiture;Transports
+Avion;Transports
+Bateau;Transports
+Train;Transports
+Fusée;Transports
+Bus;Transports
+Moto;Transports
+Hélicoptère;Transports
+Camion;Transports
+Trottinette;Transports
+Montgolfière;Transports
+Arbre;Nature
+Fleur;Nature
+Soleil;Nature
+Lune;Nature
+Nuage;Nature
+Montagne;Nature
+Volcan;Nature
+Arc-en-ciel;Nature
+Étoile;Nature
+Vague;Nature
+Feuille;Nature
+Cactus;Nature
+Ballon;Loisirs
+Raquette;Loisirs
+Ski;Loisirs
+Guitare;Loisirs
+Tambour;Loisirs
+Livre;Loisirs
+Appareil photo;Loisirs
+Cerf-volant;Loisirs
+Médaille;Loisirs
+Trophée;Loisirs
+Patins;Loisirs
+Dé;Loisirs
+Crayon;École
+Règle;École
+Ciseaux;École
+Cartable;École
+Gomme;École
+Cahier;École
+Tableau;École
+Globe;École
+Calculatrice;École
+Colle;École
+Microscope;École
+Compas;École
+Atome;Chimie
+Électron;Chimie
+Proton;Chimie
+Neutron;Chimie
+Noyau;Chimie
+Isotope;Chimie
+Tableau périodique;Chimie
+Cation;Chimie
+Anion;Chimie
+Liaison;Chimie
+ADN;Chimie
+Nuage électronique;Chimie
+Liaison;Chimie
+Réaction;Chimie
+Exothermique;Chimie
+Tétraèdre;Chimie
+Précipité;Chimie
+Distillation;Chimie
+Filtration;Chimie
+Chromatographie;Chimie
+Catalyseur;Chimie
+Pile;Chimie
+Sublimation;Chimie
+Acide;Chimie
+Bécher;Laboratoire
+Erlenmeyer;Laboratoire
+Éprouvette;Laboratoire
+Cylindre gradué;Laboratoire
+Burette;Laboratoire
+Pipette jaugée;Laboratoire
+Entonnoir;Laboratoire
+Verre de montre;Laboratoire
+Spatule;Laboratoire
+Pince;Laboratoire
+Bec Bunsen;Laboratoire
+Balance;Laboratoire
+Agitateur magnétique;Laboratoire
+Barreau aimanté;Laboratoire
+Thermomètre;Laboratoire
+Lunettes de protection;Laboratoire
+Blouse;Laboratoire
+Hotte aspirante;Laboratoire
+Ampoule à décanter;Laboratoire
+Cristallisoir;Laboratoire
+Pissette;Laboratoire
+pH-mètre;Laboratoire
+Papier pH;Laboratoire
